@@ -405,7 +405,7 @@ Response Body:
 **POST /internal/people/{idPerson}/dailygoals**
 
 + **Success:** 200
-+ **Error:** 204
++ **Error:** 204/400/500
 
 Request body:
 
@@ -441,10 +441,12 @@ Response Body:
 
 **POST /internal/people/dailygoals**
 
-Get the dailygoal and store it 
+Get the dailygoal and store it. 
+If the id of the gola is provided in the body then it will edit the old one.
+If the goal with the id does not exists it acts as a PUT.
 
 + **Success:** 200
-+ **Error:** 204
++ **Error:** 400/500
 
 Request body:
 
@@ -459,39 +461,59 @@ Request body:
 Response Body:
 
 ```json
-
+{
+  "idGoal": 13,
+  "idPerson": 2,
+  "question": "Did you run?",
+  "value": "F"
+}
 ```
 
-**POST /internal/people/{idPerson}/dailygoals**
+**POST /internal/people/{idPerson}/measure**
+
+Stores or updates the passed measure in the body.
 
 + **Success:** 200
-+ **Error:** 204
++ **Error:** 400/500
 
 Request body:
 
 ```json
-
+{
+  "measureValue": "555555",
+  "dateRegistered": 802915200000,
+  "measureDefinition": {
+    "idMeasureDefinition": 1,
+    "measureType": "height",
+    "measureValueType": "integer"
+  }
+}
 ```
 
 Response Body:
 
 ```json
-
+{
+  "idMeasureHistory": 41,
+  "measureValue": "555555",
+  "dateRegistered": 1455058333897,
+  "measureDefinition": {
+    "idMeasureDefinition": 1,
+    "measureType": "height",
+    "measureValueType": "integer"
+  }
+}
 ```
 
-**POST /internal/people/{idPerson}/dailygoals**
+**DELETE /internal/dailygoal/{dgid}**
 
-+ **Success:** 200
-+ **Error:** 204
+Deletes the dailyGoal with the given id
 
-Request body:
++ **Success:** 204
 
-```json
+**DELETE /internal/goal/{gid}**
 
-```
 
-Response Body:
+Deletes the dailyGoal with the given id
 
-```json
-
-```
++ **Success:** 204
