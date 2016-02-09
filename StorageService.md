@@ -7,7 +7,7 @@ Base URI https://damp-spire-46715.herokuapp.com/sdelab/
 Returns a list of basic information about all users
  
 + **Success:** 200
-+ **Error:** 500
++ **Error:** 204
 
 Response Body:
 
@@ -45,7 +45,7 @@ Response Body:
 Returns all the information about a specific user
  
 + **Success:** 200
-+ **Error:** 500
++ **Error:** 204
 
 ```json
 {
@@ -136,8 +136,7 @@ Returns all the information about a specific user
 Returns all the history about one specific measurement
 
 + **Success:** 200
-+ **Error:** 500
-
++ **Error:** 204
 Response Body:
 
 ```json
@@ -190,7 +189,7 @@ Response Body:
 Returns all goals of a specific user
 
 + **Success:** 200
-+ **Error:** 500
++ **Error:** 204
 
 Response Body:
 
@@ -243,7 +242,7 @@ Response Body:
 Returns all daily goals of a specific user
 
 + **Success:** 200
-+ **Error:** 500
++ **Error:** 204
 
 Response Body:
 
@@ -365,7 +364,7 @@ Response Body:
 
 **POST /internal/people/{idPerson}/goals**
 + **Success:** 200
-+ **Error:** 500
++ **Error:** 500/400
 
 Request body:
 
@@ -404,7 +403,7 @@ Response Body:
 **POST /internal/people/{idPerson}/dailygoals**
 
 + **Success:** 200
-+ **Error:** 204/400/500
++ **Error:** 400/500
 
 Request body:
 
@@ -521,7 +520,7 @@ Deletes the dailyGoal with the given id
 
 **GET external/song**
 
-Returns a list of basic information about all users
+Returns an object with song uri and title
  
 + **Success:** 200
 + **Error:** 500
@@ -529,11 +528,15 @@ Returns a list of basic information about all users
 Response Body:
 
 ```json
+{
+  "title": "DEFORM TO FORM A STAR (live in London)",
+  "uri": "https://soundcloud.com/steven-wilson/deform"
+}
 ```
 
 **GET external/quote**
 
-Returns a list of basic information about all users
+Returns a quote with text and author
  
 + **Success:** 200
 + **Error:** 500
