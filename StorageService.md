@@ -2,7 +2,7 @@ Base URI https://damp-spire-46715.herokuapp.com/sdelab/
 
 ### REST endpoints:
 
-**GET people/simplepeople**
+**GET internal/people/simplepeople**
 
 Returns a list of basic information about all users
  
@@ -438,6 +438,8 @@ Response Body:
     "measureValueType": "double"
   }
 
+```
+
 **POST /internal/people/dailygoals**
 
 Get the dailygoal and store it. 
@@ -516,3 +518,31 @@ Deletes the dailyGoal with the given id
 Deletes the dailyGoal with the given id
 
 + **Success:** 204
+
+**GET external/song**
+
+Returns a list of basic information about all users
+ 
++ **Success:** 200
++ **Error:** 500
+
+Response Body:
+
+```json
+```
+
+**GET external/quote**
+
+Returns a list of basic information about all users
+ 
++ **Success:** 200
++ **Error:** 500
+
+Response Body:
+
+```json
+{
+  "quote": "Whoever best describes the problem, is the one most likely to solve it.  \n",
+  "author": "Dan Roam"
+}
+```
