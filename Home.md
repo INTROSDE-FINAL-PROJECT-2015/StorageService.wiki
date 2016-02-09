@@ -127,7 +127,6 @@ Returns all the information about a specific user
         "measureValueType": "integer"
       }
     }
-    }
   ]
 }
 ```
